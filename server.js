@@ -1,6 +1,7 @@
 // --------------- IMPORTS ------------------- //
 const dotenv = require("dotenv")
 dotenv.config()
+const authCtrl = require('./controllers/auth')
 const express = require("express")
 const app = express()
 
@@ -27,10 +28,14 @@ app.use(morgan('dev'))
 app.get('/', (req, res) => {
     res.render('home.ejs')
 })
+//GET
+app.get('/auth/sign-up', authCtrl.showSignUpForm)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000"
+
+// app.get('/auth/home', authCtrl.home)
 
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`)
